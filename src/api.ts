@@ -1,6 +1,8 @@
 import { TaskItem, WhatsAppMediaMessage, ClassSession, NoteAnalysisResult } from './types';
 
-const API_BASE_URL = 'http://localhost:5000/api';
+const API_BASE_URL = typeof window !== 'undefined' && window.location.hostname === 'localhost'
+  ? 'http://localhost:5000/api'
+  : '/api';
 
 export async function checkServerHealth(): Promise<boolean> {
   try {
@@ -96,10 +98,6 @@ export async function updateDbAttendance(classId: string, attended: boolean): Pr
     console.error('Error updating attendance:', err);
   }
 }
-
-// -------------------------------------------------------------
-// NOTES PDF & AI ANALYSIS DB API
-// -------------------------------------------------------------
 
 // Fetch notes from SQLite DB
 export async function getDbNotes(): Promise<NoteAnalysisResult[]> {
